@@ -1,0 +1,221 @@
+/* Antifragile Visual - Custom Styles */
+/* Taleb-themed color palette */
+
+:root {
+	/* The Triad - Core concept colors */
+	--fragile: #ffcdd2;      /* Red - breaks under stress */
+	--fragile-dark: #ef9a9a;
+	--robust: #fff9c4;       /* Yellow - unchanged by stress */
+	--robust-dark: #fff176;
+	--antifragile: #c8e6c9;  /* Green - gains from stress */
+	--antifragile-dark: #a5d6a7;
+
+	/* Concept colors */
+	--optionality: #e3f2fd;  /* Blue - asymmetric upside */
+	--optionality-dark: #90caf9;
+	--via-negativa: #f5f5f5; /* Gray - subtraction */
+	--via-negativa-dark: #e0e0e0;
+	--ethics: #f3e5f5;       /* Purple - skin in the game */
+	--ethics-dark: #ce93d8;
+	--lindy: #fff3e0;        /* Orange - time-tested */
+	--lindy-dark: #ffcc80;
+
+	/* Accent colors for Starlight */
+	--sl-color-accent-low: #1b4332;
+	--sl-color-accent: #2d6a4f;
+	--sl-color-accent-high: #40916c;
+
+	/* Mermaid diagram overrides */
+	--mermaid-font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Dark mode adjustments */
+:root[data-theme='dark'] {
+	--fragile: #c62828;
+	--fragile-dark: #b71c1c;
+	--robust: #f9a825;
+	--robust-dark: #f57f17;
+	--antifragile: #2e7d32;
+	--antifragile-dark: #1b5e20;
+	--optionality: #1565c0;
+	--optionality-dark: #0d47a1;
+	--via-negativa: #424242;
+	--via-negativa-dark: #212121;
+	--ethics: #7b1fa2;
+	--ethics-dark: #6a1b9a;
+	--lindy: #ef6c00;
+	--lindy-dark: #e65100;
+}
+
+/* Custom callout boxes for The Triad */
+.fragile-box {
+	background: var(--fragile);
+	border-left: 4px solid var(--fragile-dark);
+	padding: 1rem;
+	margin: 1rem 0;
+	border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.robust-box {
+	background: var(--robust);
+	border-left: 4px solid var(--robust-dark);
+	padding: 1rem;
+	margin: 1rem 0;
+	border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.antifragile-box {
+	background: var(--antifragile);
+	border-left: 4px solid var(--antifragile-dark);
+	padding: 1rem;
+	margin: 1rem 0;
+	border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* Concept highlight boxes */
+.concept-box {
+	background: var(--optionality);
+	border-left: 4px solid var(--optionality-dark);
+	padding: 1rem;
+	margin: 1rem 0;
+	border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.ethics-box {
+	background: var(--ethics);
+	border-left: 4px solid var(--ethics-dark);
+	padding: 1rem;
+	margin: 1rem 0;
+	border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* Mermaid diagram styling */
+.mermaid {
+	background: transparent !important;
+	margin: 1.5rem 0;
+}
+
+/* Card grid for landing page */
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 1.5rem;
+	margin: 2rem 0;
+}
+
+.card {
+	background: var(--sl-color-gray-6);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	padding: 1.5rem;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+	margin-top: 0;
+	color: var(--sl-color-text-accent);
+}
+
+/* Triad comparison table */
+.triad-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1.5rem 0;
+}
+
+.triad-table th,
+.triad-table td {
+	padding: 0.75rem 1rem;
+	text-align: left;
+	border: 1px solid var(--sl-color-gray-5);
+}
+
+.triad-table th {
+	font-weight: 600;
+}
+
+.triad-table .fragile {
+	background: var(--fragile);
+}
+
+.triad-table .robust {
+	background: var(--robust);
+}
+
+.triad-table .antifragile {
+	background: var(--antifragile);
+}
+
+/* Chapter navigation */
+.chapter-nav {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 3rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--sl-color-gray-5);
+}
+
+.chapter-nav a {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	text-decoration: none;
+	color: var(--sl-color-text-accent);
+}
+
+/* Learning path progress indicator */
+.path-progress {
+	background: var(--sl-color-gray-6);
+	border-radius: 1rem;
+	height: 8px;
+	margin: 1rem 0;
+	overflow: hidden;
+}
+
+.path-progress-bar {
+	background: var(--sl-color-accent);
+	height: 100%;
+	border-radius: 1rem;
+	transition: width 0.3s ease;
+}
+
+/* Key insight callout */
+.key-insight {
+	background: linear-gradient(135deg, var(--antifragile) 0%, var(--optionality) 100%);
+	border-radius: 0.75rem;
+	padding: 1.5rem;
+	margin: 1.5rem 0;
+	position: relative;
+}
+
+.key-insight::before {
+	content: '💡';
+	position: absolute;
+	top: -0.75rem;
+	left: 1rem;
+	background: var(--sl-color-bg);
+	padding: 0 0.5rem;
+}
+
+/* Quote styling for Taleb quotes */
+blockquote {
+	border-left: 4px solid var(--sl-color-accent);
+	background: var(--sl-color-gray-6);
+	padding: 1rem 1.5rem;
+	margin: 1.5rem 0;
+	font-style: italic;
+	border-radius: 0 0.5rem 0.5rem 0;
+}
+
+blockquote cite {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: 0.9em;
+	font-style: normal;
+	color: var(--sl-color-gray-2);
+}

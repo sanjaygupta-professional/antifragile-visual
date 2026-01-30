@@ -1,0 +1,1020 @@
+---
+// Custom landing page for Antifragile Visual Companion
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antifragile Visual Companion</title>
+    <meta name="description" content="A visual learning journey through Nassim Nicholas Taleb's Antifragile: Things That Gain from Disorder">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* The Triad */
+            --fragile: #ffcdd2;
+            --fragile-deep: #e57373;
+            --fragile-dark: #c62828;
+            --robust: #fff9c4;
+            --robust-deep: #ffd54f;
+            --robust-dark: #f9a825;
+            --antifragile: #c8e6c9;
+            --antifragile-deep: #81c784;
+            --antifragile-dark: #2e7d32;
+
+            /* Base */
+            --bg-primary: #0a0a0b;
+            --bg-secondary: #141416;
+            --bg-tertiary: #1c1c1f;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+
+            /* Typography */
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Instrument Sans', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background with noise texture */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(200, 230, 201, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255, 205, 210, 0.08), transparent),
+                radial-gradient(ellipse 50% 30% at 20% 80%, rgba(255, 249, 196, 0.06), transparent);
+            animation: gradientShift 20s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Grain overlay */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* The Triad Visual */
+        .triad-visual {
+            display: flex;
+            align-items: flex-end;
+            gap: 0;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .triad-symbol {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .triad-symbol:hover {
+            transform: translateY(-8px);
+        }
+
+        .symbol-shape {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        /* Fragile - Cracked/Shattered look */
+        .fragile-shape {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--fragile) 0%, var(--fragile-deep) 100%);
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+                50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+            );
+            box-shadow:
+                0 0 30px rgba(255, 205, 210, 0.4),
+                inset 0 0 20px rgba(198, 40, 40, 0.2);
+            animation: fragileFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes fragileFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(1deg); }
+            75% { transform: translateY(2px) rotate(-1deg); }
+        }
+
+        /* Robust - Solid square */
+        .robust-shape {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--robust) 0%, var(--robust-deep) 100%);
+            box-shadow:
+                0 0 30px rgba(255, 249, 196, 0.3),
+                inset 0 0 20px rgba(249, 168, 37, 0.2);
+            border-radius: 4px;
+        }
+
+        /* Antifragile - Growing upward triangle/arrow */
+        .antifragile-shape {
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-bottom: 78px solid var(--antifragile);
+            filter: drop-shadow(0 0 25px rgba(200, 230, 201, 0.5));
+            position: relative;
+            animation: antifragileGrow 3s ease-in-out infinite;
+        }
+
+        .antifragile-shape::after {
+            content: '';
+            position: absolute;
+            top: 26px;
+            left: -30px;
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 52px solid var(--antifragile-deep);
+        }
+
+        @keyframes antifragileGrow {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.05); }
+        }
+
+        .symbol-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-top: 1rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .triad-symbol:hover .symbol-label {
+            opacity: 1;
+        }
+
+        .fragile-label { color: var(--fragile-deep); }
+        .robust-label { color: var(--robust-deep); }
+        .antifragile-label { color: var(--antifragile-deep); }
+
+        /* Connecting lines */
+        .triad-connector {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--text-muted), transparent);
+            margin: 0 -10px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .triad-connector::after {
+            content: '→';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Title */
+        .hero-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title h1 span {
+            display: block;
+            background: linear-gradient(
+                135deg,
+                var(--fragile-deep) 0%,
+                var(--robust-deep) 50%,
+                var(--antifragile-deep) 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+        }
+
+        /* Quote */
+        .hero-quote {
+            max-width: 700px;
+            text-align: center;
+            margin: 2.5rem 0 3rem;
+            padding: 0 1rem;
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .hero-quote blockquote::before {
+            content: '"';
+            position: absolute;
+            left: -0.5em;
+            top: -0.2em;
+            font-size: 3em;
+            color: var(--antifragile-deep);
+            opacity: 0.3;
+            font-family: var(--font-display);
+        }
+
+        .hero-quote cite {
+            display: block;
+            margin-top: 1.5rem;
+            font-family: var(--font-body);
+            font-style: normal;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .hero-quote cite span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* CTA */
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--antifragile-dark) 0%, var(--antifragile-deep) 100%);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ============================================
+           JOURNEY SECTION
+           ============================================ */
+        .journey {
+            padding: 8rem 2rem;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .journey::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-muted), transparent);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Books grid */
+        .books-journey {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .book-card {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .book-card:nth-child(1)::before,
+        .book-card:nth-child(2)::before { background: var(--fragile-deep); }
+        .book-card:nth-child(3)::before,
+        .book-card:nth-child(4)::before { background: var(--robust-deep); }
+        .book-card:nth-child(5)::before,
+        .book-card:nth-child(6)::before,
+        .book-card:nth-child(7)::before { background: var(--antifragile-deep); }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--text-muted);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-card:hover::before {
+            width: 6px;
+        }
+
+        .book-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            opacity: 0.1;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .book-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-chapters {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .book-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .book-card .arrow {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 24px;
+            height: 24px;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s;
+            color: var(--text-primary);
+        }
+
+        .book-card:hover .arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ============================================
+           CONCEPTS SECTION
+           ============================================ */
+        .concepts {
+            padding: 8rem 2rem;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--text-muted);
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 900px) {
+            .concepts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .concept-item {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .concept-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .concept-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .concept-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           PATHS SECTION
+           ============================================ */
+        .paths {
+            padding: 8rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .paths-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .path-card {
+            background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid var(--bg-tertiary);
+            transition: all 0.4s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .path-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--antifragile-deep);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .path-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(200, 230, 201, 0.1);
+            border: 1px solid var(--antifragile-deep);
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--antifragile-deep);
+            margin-bottom: 1.5rem;
+            align-self: center;
+        }
+
+        .path-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .path-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .path-meta {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--bg-tertiary);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           FOOTER CTA
+           ============================================ */
+        .footer-cta {
+            padding: 8rem 2rem;
+            background: var(--bg-primary);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 50% 50% at 50% 100%, rgba(200, 230, 201, 0.1), transparent);
+        }
+
+        .footer-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-cta p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--bg-tertiary);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <!-- The Triad Visual -->
+            <div class="triad-visual">
+                <div class="triad-symbol">
+                    <div class="symbol-shape">
+                        <div class="fragile-shape"></div>
+                    </div>
+                    <span class="symbol-label fragile-label">Fragile</span>
+                </div>
+
+                <div class="triad-connector"></div>
+
+                <div class="triad-symbol">
+                    <div class="symbol-shape">
+                        <div class="robust-shape"></div>
+                    </div>
+                    <span class="symbol-label robust-label">Robust</span>
+                </div>
+
+                <div class="triad-connector"></div>
+
+                <div class="triad-symbol">
+                    <div class="symbol-shape">
+                        <div class="antifragile-shape"></div>
+                    </div>
+                    <span class="symbol-label antifragile-label">Antifragile</span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div class="hero-title">
+                <h1><span>Antifragile</span></h1>
+                <p class="hero-subtitle">Visual Learning Companion</p>
+            </div>
+
+            <!-- Quote -->
+            <div class="hero-quote">
+                <blockquote>
+                    Wind extinguishes a candle and energizes fire. Likewise with randomness, uncertainty, chaos: you want to use them, not hide from them. You want to be the fire and wish for the wind.
+                </blockquote>
+                <cite>
+                    Nassim Nicholas Taleb
+                    <span>Author of Antifragile: Things That Gain from Disorder</span>
+                </cite>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="hero-cta">
+                <a href="/paths/antifragility-intro/" class="btn btn-primary">
+                    Begin Your Journey
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <a href="/concepts/antifragility/" class="btn btn-secondary">
+                    Explore Concepts
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Discover</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section class="journey" id="journey">
+        <div class="section-header fade-in">
+            <h2>The Journey Through Seven Books</h2>
+            <p>Navigate through 25 chapters exploring how to thrive in uncertainty and build systems that gain from disorder.</p>
+        </div>
+
+        <div class="books-journey">
+            <a href="/chapters/01-damocles-hydra/overview/" class="book-card fade-in">
+                <span class="book-number">I</span>
+                <h3>The Antifragile</h3>
+                <span class="book-chapters">Chapters 1-4</span>
+                <p>Introduction to the Triad through myths: Damocles, Phoenix, and Hydra. The nature of overcompensation.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+
+            <a href="/chapters/05-souk-office/overview/" class="book-card fade-in">
+                <span class="book-number">II</span>
+                <h3>Modernity</h3>
+                <span class="book-chapters">Chapters 5-8</span>
+                <p>How modern systems suppress antifragility through naive intervention and over-prediction.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+
+            <a href="/chapters/09-fat-tony/overview/" class="book-card fade-in">
+                <span class="book-number">III</span>
+                <h3>Nonpredictive View</h3>
+                <span class="book-chapters">Chapters 9-11</span>
+                <p>Fat Tony's practical wisdom versus academic fragility. Seneca's asymmetric approach.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+
+            <a href="/chapters/12-thales-grapes/overview/" class="book-card fade-in">
+                <span class="book-number">IV</span>
+                <h3>Optionality</h3>
+                <span class="book-chapters">Chapters 12-17</span>
+                <p>The power of options, tinkering over theorizing, and the real drivers of innovation.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+
+            <a href="/chapters/18-large-stone/overview/" class="book-card fade-in">
+                <span class="book-number">V</span>
+                <h3>The Nonlinear</h3>
+                <span class="book-chapters">Chapters 18-19</span>
+                <p>Understanding convexity, concavity, and why size and speed create fragility.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+
+            <a href="/chapters/20-time-fragility/overview/" class="book-card fade-in">
+                <span class="book-number">VI</span>
+                <h3>Via Negativa</h3>
+                <span class="book-chapters">Chapters 20-22</span>
+                <p>The power of subtraction, the Lindy Effect, and knowing what to avoid.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+
+            <a href="/chapters/23-skin-in-game/overview/" class="book-card fade-in">
+                <span class="book-number">VII</span>
+                <h3>Ethics</h3>
+                <span class="book-chapters">Chapters 23-25</span>
+                <p>Skin in the game as the ultimate test of ethics and the moral imperative of antifragility.</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Concepts Section -->
+    <section class="concepts">
+        <div class="section-header fade-in">
+            <h2>Core Concepts</h2>
+            <p>Master the fundamental ideas that form the foundation of antifragile thinking.</p>
+        </div>
+
+        <div class="concepts-grid fade-in">
+            <a href="/concepts/the-triad/" class="concept-item">
+                <span class="concept-icon">◆</span>
+                <h4>The Triad</h4>
+                <p>Fragile, Robust, Antifragile classification</p>
+            </a>
+            <a href="/concepts/barbell-strategy/" class="concept-item">
+                <span class="concept-icon">⊏⊐</span>
+                <h4>Barbell Strategy</h4>
+                <p>Extreme safety + extreme risk</p>
+            </a>
+            <a href="/concepts/optionality/" class="concept-item">
+                <span class="concept-icon">⤴</span>
+                <h4>Optionality</h4>
+                <p>Asymmetric upside potential</p>
+            </a>
+            <a href="/concepts/via-negativa/" class="concept-item">
+                <span class="concept-icon">−</span>
+                <h4>Via Negativa</h4>
+                <p>Power of subtraction</p>
+            </a>
+            <a href="/concepts/skin-in-game/" class="concept-item">
+                <span class="concept-icon">⚖</span>
+                <h4>Skin in the Game</h4>
+                <p>Bearing consequences of decisions</p>
+            </a>
+            <a href="/concepts/lindy-effect/" class="concept-item">
+                <span class="concept-icon">∞</span>
+                <h4>Lindy Effect</h4>
+                <p>Age predicts future lifespan</p>
+            </a>
+            <a href="/concepts/iatrogenics/" class="concept-item">
+                <span class="concept-icon">⚠</span>
+                <h4>Iatrogenics</h4>
+                <p>Harm caused by intervention</p>
+            </a>
+            <a href="/concepts/antifragility/" class="concept-item">
+                <span class="concept-icon">▲</span>
+                <h4>Antifragility</h4>
+                <p>Gaining from disorder</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Learning Paths Section -->
+    <section class="paths">
+        <div class="section-header fade-in">
+            <h2>Choose Your Path</h2>
+            <p>Structured learning journeys from foundational concepts to advanced application.</p>
+        </div>
+
+        <div class="paths-grid">
+            <a href="/paths/antifragility-intro/" class="path-card fade-in">
+                <span class="path-badge">Beginner</span>
+                <h3>Introduction to Antifragility</h3>
+                <p>Build a foundation in antifragile thinking. Understand the Triad, learn how modernity creates fragility, and discover the mechanisms of overcompensation.</p>
+                <div class="path-meta">Books I–II · 8 Chapters</div>
+            </a>
+
+            <a href="/paths/practical-wisdom/" class="path-card fade-in">
+                <span class="path-badge">Intermediate</span>
+                <h3>Practical Wisdom</h3>
+                <p>Apply antifragile principles through optionality, tinkering, and Fat Tony's street-smart approach to decision-making in uncertain environments.</p>
+                <div class="path-meta">Books III–IV · 9 Chapters</div>
+            </a>
+
+            <a href="/paths/ethics-application/" class="path-card fade-in">
+                <span class="path-badge">Advanced</span>
+                <h3>Ethics & Application</h3>
+                <p>Master nonlinearity, via negativa, and the ethics of risk. Learn to build truly antifragile systems with skin in the game.</p>
+                <div class="path-meta">Books V–VII · 8 Chapters</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+        <div class="footer-cta-content fade-in">
+            <h2>Ready to Become Antifragile?</h2>
+            <p>Transform how you think about uncertainty, risk, and building resilient systems.</p>
+            <a href="/paths/antifragility-intro/" class="btn btn-primary">
+                Start Learning Now
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>A visual learning companion for <a href="https://www.amazon.com/Antifragile-Things-That-Disorder-Incerto/dp/0812979680" target="_blank" rel="noopener">Antifragile: Things That Gain from Disorder</a> by Nassim Nicholas Taleb</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
